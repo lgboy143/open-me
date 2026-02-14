@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise 💙</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #a8b5ff 0%, #d4b5ff 50%, #e8c5ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background pattern */
+        .pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle, rgba(255,255,255,0.1) 2px, transparent 2px),
+                radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px, 25px 25px;
+            background-position: 0 0, 12.5px 12.5px;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { background-position: 0 0, 12.5px 12.5px; }
+            100% { background-position: 50px 50px, 62.5px 62.5px; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .icon-box {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #b19cd9 0%, #9b7ec8 100%);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            box-shadow: 0 10px 30px rgba(177, 156, 217, 0.4);
+        }
+
+        h1 {
+            color: #8b6bb7;
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .emoji-text {
+            color: #999;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .instruction {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #b19cd9 0%, #9b7ec8 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(177, 156, 217, 0.5);
+            font-weight: 600;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(177, 156, 217, 0.7);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .btn-secondary {
+            background: #ff6b6b;
+        }
+
+        .envelope-icon {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d4b5ff 0%, #b19cd9 100%);
+            border-radius: 10px;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope::before {
+            content: "💌";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 70px;
+        }
+
+        .sad-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            font-size: 80px;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-width: 350px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #b19cd9 0%, #9b7ec8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .message-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .message-box p {
+            color: #333;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .hearts {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: floatHeart 4s ease-in forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatHeart {
+            0% { 
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% { 
+                opacity: 0;
+                transform: translateY(-1000px) rotate(360deg);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkleAnim 1s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pattern"></div>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <!-- Screen 1: Initial greeting -->
+        <div class="screen active" id="screen1">
+            <div class="icon-box">
+                💜
+            </div>
+            <h1>Hiii Sissyy</h1>
+            <p class="emoji-text">(◕‿◕)</p>
+            <p class="instruction">Click the next button!! (づ◕‿◕)づ♥</p>
+            <button onclick="goToScreen(2)">Next!! →</button>
+        </div>
+
+        <!-- Screen 2: Envelope surprise -->
+        <div class="screen" id="screen2">
+            <div class="envelope-icon">
+                <div class="envelope"></div>
+            </div>
+            <h1>Happyy Hearts Dayy</h1>
+            <p class="instruction">pls ope po opo</p>
+            <p class="emoji-text">╰(*°▽°*)╯</p>
+            <div class="button-group">
+                <button onclick="goToScreen(3)">Open it</button>
+                <button class="btn-secondary" onclick="goToScreen(4)">No ty</button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Rejection screen -->
+        <div class="screen" id="screen4">
+            <div class="sad-icon">😭</div>
+            <h1>sge npo pleaseee :(</h1>
+            <p class="instruction">Let's try again. Please? (っ˘̩╭╮˘̩)っ</p>
+            <button onclick="goToScreen(2)">Again?</button>
+        </div>
+
+        <!-- Screen 4: Final message -->
+        <div class="screen" id="screen3">
+            <div style="font-size: 80px; margin-bottom: 20px;">
+                🥰💝
+            </div>
+            <h1 style="font-size: 24px; color: #8b6bb7;">(◠‿◠)</h1>
+            <div class="message-box">
+                <p><strong>Hi Jessica</strong></p>
+                
+                <p>Gusto rko mo sabay sa adlaw rn kaya I'm telling you what's been on my mind. Ever since I caught feelings for you, I can't stop thinking about you every day, every second, my heart quietly longs for you. If the universe ever decides our fate, I'll wait for that moment, but until then I'll always be here, liking you, just as I am.</p>
+                
+                <p>Being around you sometimes makes me nervous, and I might not always say the right things, but every little smile from you brightens my day. You really make me laugh genuinely, and even the simplest moments feel better when you're there.</p>
+                
+                <p>I love how your vibes lights up and how you make ordinary days feel special. You're truly amazing, and I'm so grateful that you exist in my life.</p>
+                
+                <p>So today, I just wanted to let you know you're on my mind, in my heart, and I'm really happy just having you around. <strong>Happy Heart's Day, Jessica.</strong></p>
+                
+                <p style="text-align: right; font-style: italic; color: #999; font-size: 14px;">ps. dili na gpt tag sulat jd nko naa</p>
+            </div>
+            <button onclick="goToScreen(1)" style="margin-top: 20px;">← Back</button>
+        </div>
+    </div>
+
+    <script>
+        function goToScreen(screenNumber) {
+            // Remove active class from all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Add active class to target screen
+            document.getElementById('screen' + screenNumber).classList.add('active');
+            
+            // Create sparkle effect on button click
+            createSparkles(event);
+            
+            // If going to final screen, start heart animation
+            if (screenNumber === 3) {
+                startHeartAnimation();
+            }
+        }
+
+        function createSparkles(event) {
+            const button = event.target;
+            const rect = button.getBoundingClientRect();
+            
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = (rect.left + rect.width / 2) + 'px';
+                sparkle.style.top = (rect.top + rect.height / 2) + 'px';
+                sparkle.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 50) + 'px';
+                sparkle.style.top = (rect.top + rect.height / 2 + (Math.random() - 0.5) * 50) + 'px';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function startHeartAnimation() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+            
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 4000);
+            }
+            
+            // Create hearts periodically
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createHeart, i * 300);
+            }
+        }
+
+        // Add some floating particles on page load
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createFloatingParticle();
+                }, i * 500);
+            }
+        });
+
+        function createFloatingParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'heart';
+            particle.textContent = '✨';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.fontSize = '20px';
+            document.getElementById('hearts').appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
